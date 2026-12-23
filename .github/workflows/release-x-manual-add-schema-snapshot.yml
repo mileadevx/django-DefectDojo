@@ -40,7 +40,7 @@ permissions:
 jobs:
   build-snapshot:
     name: Build and gate the schema snapshot
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - id: Set-docker-org
         run: echo "DOCKER_ORG=$(echo "${GITHUB_REPOSITORY%%/*}" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
@@ -93,7 +93,7 @@ jobs:
   add-layer:
     name: Add the snapshot layer
     needs: build-snapshot
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       fail-fast: false
       matrix:

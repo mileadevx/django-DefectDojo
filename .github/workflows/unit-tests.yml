@@ -71,7 +71,7 @@ jobs:
     # Release PRs and merge-backs are merged without waiting for CI. Skip when the
     # head is release/merge-* AND the PR has release-management.
     if: ${{ !(startsWith(github.head_ref, 'release/merge-') && contains(github.event.pull_request.labels.*.name, 'release-management')) }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       docs_only: ${{ steps.filter.outputs.docs_only }}
     steps:
@@ -208,7 +208,7 @@ jobs:
       - test-rest-framework
       - test-user-interface
       - test-k8s
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Verify every job succeeded
         # A skipped or cancelled dependency is not a pass, with one exception:

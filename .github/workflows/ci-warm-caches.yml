@@ -60,7 +60,7 @@ jobs:
     # A fork has its own cache scope and its own billing, so there is nothing
     # here for it to warm. Same guard as release-nightly-dev.yml.
     if: github.repository == 'DefectDojo/django-DefectDojo'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     env:
       DJANGO_VERSION: debian
     steps:

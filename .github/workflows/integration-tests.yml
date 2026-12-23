@@ -13,7 +13,7 @@ jobs:
   integration_tests:
     # run tests with docker compose
     name: User Interface Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       matrix:
         test-case: [
