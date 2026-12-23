@@ -10,7 +10,7 @@ on: [push, pull_request_target]
 jobs:
   cancel:
     name: 'Cancel Outdated Workflow Runs'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 3
     steps:
       - uses: styfle/cancel-workflow-action@d07a454dad7609a92316b57b23c9ccfd4f59af66 # 0.13.1

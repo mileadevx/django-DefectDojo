@@ -8,7 +8,7 @@ env:
 jobs:
   setting_minikube_cluster:
     name: Kubernetes Deployment
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # Hard ceiling for the whole job. Without it a hang in any step falls through
     # to GitHub's 360-minute (6-hour) default, which is how this job has run for
     # hours. The individual steps below are timed, but the two slowest-to-stall

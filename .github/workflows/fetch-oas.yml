@@ -20,7 +20,7 @@ env:
 jobs:
   oas_fetch:
     name: Fetch OpenAPI Specifications
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       matrix:
         file-type: [yaml, json]

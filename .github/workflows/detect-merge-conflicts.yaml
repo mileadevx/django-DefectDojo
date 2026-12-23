@@ -15,7 +15,7 @@ jobs:
     # Release PRs and merge-backs are merged without waiting for CI. Skip when the
     # head is release/merge-* AND the PR has release-management.
     if: ${{ !(startsWith(github.head_ref, 'release/merge-') && contains(github.event.pull_request.labels.*.name, 'release-management')) }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: check if prs are conflicted
         # we experience a high error rate so we allow this to fail but still have the check become green on the PR

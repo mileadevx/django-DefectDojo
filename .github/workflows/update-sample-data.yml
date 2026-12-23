@@ -12,7 +12,7 @@ on:
 
 jobs:
   run-script-and-create-pr:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       # Checkout the repository
       - name: Checkout code
